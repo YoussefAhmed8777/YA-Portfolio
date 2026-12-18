@@ -1008,7 +1008,9 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
   const nib = document.getElementById("signatureNib");
   const spark = document.getElementById("signatureSpark");
   const wetPaths = signature
-    ? Array.from(signature.querySelectorAll("#signatureMask .signature-pen path"))
+    ? Array.from(
+        signature.querySelectorAll("#signatureMask .signature-pen path"),
+      )
     : [];
 
   if (!signature || !wet || !dry || !penDry || !nib || !wetPaths.length) return;
@@ -1016,12 +1018,12 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
   // Reduced motion: leave it fully drawn (default state), no replay
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const TOTAL_MS = 5600;  // pen-down time, first stroke to swash landing
-  const SETTLE_MS = 600;  // wet ink drying after the swash lands
-  const PRE_UNIT = 8;     // pause cost per data-pre unit (tiny dwell at tips)
-  const DRY_LAG = 150;    // how far behind the nib the ink dries (cost units)
+  const TOTAL_MS = 5600; // pen-down time, first stroke to swash landing
+  const SETTLE_MS = 600; // wet ink drying after the swash lands
+  const PRE_UNIT = 8; // pause cost per data-pre unit (tiny dwell at tips)
+  const DRY_LAG = 150; // how far behind the nib the ink dries (cost units)
   const NIB_FOLLOW = 0.45; // 0-1, lower = floatier nib
-  const TRAIL_STEP = 1;   // frames between trail dots
+  const TRAIL_STEP = 1; // frames between trail dots
 
   const trail = Array.from(nib.querySelectorAll(".signature-nib__trail"));
   const nibParts = [
@@ -1040,7 +1042,7 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
   // to a stroke the pen is writing, until the pen reaches it
   const blockDry = document.getElementById("signatureBlockDry");
   const blockers = Array.from(
-    signature.querySelectorAll("#signatureMask .signature-block path")
+    signature.querySelectorAll("#signatureMask .signature-block path"),
   ).map((el) => {
     const dryEl = el.cloneNode(false);
     blockDry.appendChild(dryEl);
@@ -1082,7 +1084,10 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
     nibParts.forEach((c, i) => {
       const lag = i < trail.length ? (trail.length - i) * TRAIL_STEP : 0;
       const p = history[Math.max(0, last - lag)];
-      c.setAttribute("transform", `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`);
+      c.setAttribute(
+        "transform",
+        `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`,
+      );
     });
   }
 
@@ -1125,7 +1130,8 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
       el.style.visibility = "visible";
       el.style.strokeDashoffset = String(1 - x);
       for (const b of s.blk) {
-        if (x >= b.frac) (which === "wet" ? b.el : b.dryEl).style.display = "none";
+        if (x >= b.frac)
+          (which === "wet" ? b.el : b.dryEl).style.display = "none";
       }
       if (x < 1) {
         if (which === "wet") tip = s.el.getPointAtLength(x * s.len);
@@ -1206,7 +1212,7 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
       observer.disconnect();
       setTimeout(play, 300);
     },
-    { threshold: 0.6 }
+    { threshold: 0.6 },
   );
   observer.observe(signature);
 
@@ -1221,7 +1227,7 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
     signature.setAttribute("tabindex", "0");
     signature.setAttribute(
       "aria-label",
-      "Signature of Youssef Ahmed Amin. Press to replay."
+      "Signature of Youssef Ahmed Amin. Press to replay.",
     );
     signature.addEventListener("click", replay);
     signature.addEventListener("keydown", (e) => {
@@ -1312,4 +1318,38 @@ document.querySelectorAll("[data-copy]").forEach((el) => {
     card.querySelector(".project__typed").textContent = "";
     io.observe(card);
   });
+})();
+
+/* ============================================================
+   SKILLS STREAM
+============================================================ */
+(function () {
+  const term = document.querySelector(".skills-term");
+  if (!term) return;
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !("IntersectionObserver" in window)
+  )
+    return;
+
+  const items = term.querySelectorAll(".skills-group__list li");
+  term.classList.add("skills-term--pending");
+  items.forEach((li, i) => {
+    li.style.transitionDelay = `${i * 35}ms`;
+  });
+
+  const io = new IntersectionObserver(
+    (entries, obs) => {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      term.classList.remove("skills-term--pending");
+      // The stagger delay would also delay hover effects, so clear it afterwards
+      setTimeout(
+        () => items.forEach((li) => (li.style.transitionDelay = "")),
+        items.length * 35 + 400,
+      );
+    },
+    { threshold: 0.25 },
+  );
+  io.observe(term);
 })();
