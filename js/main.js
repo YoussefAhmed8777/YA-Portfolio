@@ -308,6 +308,7 @@ const terminalOutput = document.getElementById("terminalOutput");
 const terminalSugg = document.getElementById("terminalSuggestions");
 const terminalPromptBtn = document.getElementById("terminalPrompt");
 const hintToast = document.getElementById("hintToast");
+const CV_URL = "https://drive.google.com/file/d/1mt10jZjQM_pNGt1AIs_xsSl6Xj7ofxM4/view?usp=drive_link";
 
 let terminalOpen = false;
 let commandHistory = [];
@@ -367,7 +368,7 @@ const COMMANDS = {
     run: () => {
       printLine("Fetching resume…", "muted");
       setTimeout(() => {
-        window.open("./assets/Youssef_Ahmed_Amin_CV.pdf", "_blank");
+        window.open(CV_URL, "_blank");
       }, 300);
       return null;
     },
@@ -441,7 +442,7 @@ const COMMANDS = {
         printLine("Permission granted.", "accent");
         printLine("Sending his resume now…", "muted");
         setTimeout(() => {
-          window.open("./assets/Youssef_Ahmed_Amin_CV.pdf", "_blank");
+          window.open(CV_URL, "_blank");
         }, 500);
       } else {
         printLine(`sudo: ${args.join(" ") || ""}: command not found`, "muted");
