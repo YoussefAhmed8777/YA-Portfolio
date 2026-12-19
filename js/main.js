@@ -55,7 +55,7 @@ window.addEventListener(
     if (window.scrollY > 40) nav?.classList.add("is-scrolled");
     else nav?.classList.remove("is-scrolled");
   },
-  { passive: true }
+  { passive: true },
 );
 
 /* ============================================================
@@ -70,7 +70,7 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+  { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
 );
 document.querySelectorAll(".reveal").forEach((el, i) => {
   el.style.transitionDelay = `${Math.min(i * 60, 400)}ms`;
@@ -103,7 +103,7 @@ const counterObserver = new IntersectionObserver(
       counterObserver.unobserve(el);
     });
   },
-  { threshold: 0.4 }
+  { threshold: 0.4 },
 );
 document
   .querySelectorAll("[data-count]")
@@ -200,7 +200,7 @@ window.addEventListener("storage", (e) => {
   } catch (e) {}
   if (saved === null) {
     const prefersLight = window.matchMedia(
-      "(prefers-color-scheme: light)"
+      "(prefers-color-scheme: light)",
     ).matches;
     if (prefersLight) applyTheme(true);
   }
@@ -261,7 +261,6 @@ document.querySelectorAll(".btn--primary, .nav__cta").forEach((btn) => {
   });
 });
 
-
 /* ============================================================
    BACK TO TOP — scroll-fill
 ============================================================ */
@@ -270,8 +269,7 @@ const backToTop = document.getElementById("backToTop");
 function updateScrollProgress() {
   if (!backToTop) return;
   const scrollTop = window.scrollY;
-  const docHeight =
-    document.documentElement.scrollHeight - window.innerHeight;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
 
   if (scrollTop > window.innerHeight * 0.6) {
@@ -335,7 +333,7 @@ const COMMANDS = {
     run: () => {
       printLine(
         "Youssef Ahmed Amin — full-stack developer building AI-powered products.",
-        "accent"
+        "accent",
       );
       printLine("Cairo, Egypt · GPA 3.78 · Available for work.", "muted");
       return { scrollTo: "#about" };
@@ -419,7 +417,10 @@ const COMMANDS = {
         window.scrollTo({ top: 0, behavior: "smooth" });
         printLine("Scrolling up.", "muted");
       } else if (dest === "bottom") {
-        window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: "smooth",
+        });
         printLine("Scrolling down.", "muted");
       } else printLine("Usage: goto top | goto bottom", "muted");
       return null;
@@ -532,7 +533,7 @@ function runCommand(raw) {
       target?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 200);
   } else if (name !== "clear") {
-      if (!["help", "theme", "sound"].includes(name)) {
+    if (!["help", "theme", "sound"].includes(name)) {
       setTimeout(() => closeTerminal(), 900);
     }
   }
@@ -562,7 +563,7 @@ function updateSuggestions(query) {
         <span class="cmd">${name}</span>
         <span class="desc">${c.desc}</span>
       </button>
-    `
+    `,
     )
     .join("");
 
@@ -669,12 +670,12 @@ const HERO_VARIANTS = {
   default: {
     label: "default",
     meta: "Cairo, Egypt — Available for work",
-    lead: "Full-stack developer building <em>AI-powered</em> products with Angular, Node &amp; React — from MVP to demo-ready.",
+    lead: "Full-stack developer building <em>AI-powered</em> products with React, Angular &amp; Node — from MVP to demo-ready.",
   },
   recruiter: {
     label: "recruiter",
-    meta: "Cairo, Egypt — Available for work",
-    lead: "You're here from LinkedIn. Save time — here's what I've shipped: three products, two internships, GPA 3.78. Ten minutes of scrolling below.",
+    meta: "Cairo, Egypt — Open to junior frontend / full-stack roles",
+    lead: "Recruiter? The short version: junior full-stack developer, React, Angular &amp; Node.js. Led a 12-person team from MVP to a live demo.",
   },
   developer: {
     label: "developer",
@@ -691,11 +692,7 @@ const HERO_VARIANTS = {
 function pickHeroVariant() {
   try {
     const params = new URLSearchParams(location.search);
-    const forced = (
-      params.get("v") ||
-      params.get("from") ||
-      ""
-    ).toLowerCase();
+    const forced = (params.get("v") || params.get("from") || "").toLowerCase();
     if (
       forced === "recruiter" ||
       forced === "developer" ||
@@ -805,10 +802,10 @@ function openVariantPreview() {
           <div class="variant-preview__name">${v.label}</div>
           <div class="variant-preview__lead">${v.lead.replace(
             /<[^>]*>/g,
-            ""
+            "",
           )}</div>
         </div>
-      `
+      `,
         )
         .join("")}
     </div>
